@@ -1,0 +1,1 @@
+aws s3api get-bucket-tagging --bucket <TAGGED_LAB_BUCKET> --region <REGION> --profile <MEMBER_LAB_PROFILE>

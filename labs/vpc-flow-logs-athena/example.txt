@@ -1,0 +1,2 @@
+curl --connect-timeout 3 http://<TARGET_PRIVATE_IP>:8080/
+curl --connect-timeout 3 http://<TARGET_PRIVATE_IP>:8081/

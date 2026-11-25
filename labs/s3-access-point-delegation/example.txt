@@ -1,0 +1,2 @@
+aws s3api get-object --region <REGION> --profile <TEAM_ROLE_PROFILE> --bucket <ACCESS_POINT_ALIAS> --key team-a/sample.txt ./team-a-sample.txt
+aws s3api get-object --region <REGION> --profile <TEAM_ROLE_PROFILE> --bucket <ACCESS_POINT_ALIAS> --key team-b/sample.txt ./team-b-sample.txt

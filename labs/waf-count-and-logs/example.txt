@@ -1,0 +1,2 @@
+curl -i https://<LAB_ALB_HOSTNAME>/
+curl -i -H "x-portfolio-lab: lab-observe" https://<LAB_ALB_HOSTNAME>/

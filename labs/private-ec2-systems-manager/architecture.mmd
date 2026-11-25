@@ -1,0 +1,6 @@
+flowchart LR
+  O[Lab operator] -->|SendCommand| S[Systems Manager]
+  subgraph V[Private VPC]
+    N[EC2 with SSM Agent] -->|Outbound HTTPS| E[SSM interface endpoints]
+  end
+  E --> S

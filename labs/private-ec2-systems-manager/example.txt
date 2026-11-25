@@ -1,0 +1,1 @@
+aws ssm list-command-invocations --region <REGION> --command-id <LAB_COMMAND_ID> --details

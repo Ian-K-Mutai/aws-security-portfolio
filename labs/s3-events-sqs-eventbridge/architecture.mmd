@@ -1,0 +1,4 @@
+flowchart LR
+  S[S3 sandbox bucket] -->|Direct notification| D[Standard SQS queue]
+  S -->|EventBridge delivery| B[Default event bus]
+  B -->|Filtered rule target| Q[Separate SQS queue]

@@ -1,0 +1,3 @@
+aws s3 cp ./lab.txt s3://<LAB_BUCKET>/direct/lab.txt
+aws s3 cp ./lab.txt s3://<LAB_BUCKET>/bus/lab.txt
+aws s3 cp ./lab.txt s3://<LAB_BUCKET>/ignored/lab.txt

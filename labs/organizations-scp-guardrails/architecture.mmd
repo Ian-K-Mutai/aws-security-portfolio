@@ -1,0 +1,5 @@
+flowchart LR
+  M[Organisation change administrator] -->|Attach policy| O[Lab-only OU]
+  O --> T[Dedicated member account]
+  R[Member test role] -->|GetBucketTagging| B[Lab S3 bucket]
+  T -.->|SCP sets permission ceiling| R

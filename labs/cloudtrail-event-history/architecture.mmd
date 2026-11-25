@@ -1,0 +1,13 @@
+flowchart LR
+  accTitle: EC2 tag change and CloudTrail investigation paths
+  accDescr: Inside a sandbox account and Region, a lab session writes an EC2 tag. CloudTrail records the management event. An investigator uses event history for audit evidence and EC2 DescribeInstances to confirm the current tag.
+  subgraph scope["AWS sandbox account and selected Region"]
+    operator["Authorised lab session"]
+    ec2["Amazon EC2 management API"]
+    history["CloudTrail Event history"]
+    investigator["Authorised investigator"]
+    operator -->|CreateTags write| ec2
+    ec2 -.->|Management event recorded| history
+    investigator -->|LookupEvents read| history
+    investigator -->|DescribeInstances read| ec2
+  end

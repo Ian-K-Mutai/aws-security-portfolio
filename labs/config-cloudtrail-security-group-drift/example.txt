@@ -1,0 +1,1 @@
+aws ec2 revoke-security-group-ingress --region <REGION> --group-id <LAB_GROUP_ID> --security-group-rule-ids <LAB_RULE_ID>

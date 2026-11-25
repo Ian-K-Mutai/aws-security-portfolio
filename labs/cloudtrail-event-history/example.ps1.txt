@@ -1,0 +1,18 @@
+$labProfile = '<LAB_PROFILE>'
+$investigatorProfile = '<INVESTIGATOR_PROFILE>'
+$labRegion = '<AWS_REGION>'
+$labInstance = '<LAB_INSTANCE_ID>'
+$labTagKey = 'CloudTrailAuditLab'
+
+aws sts get-caller-identity --profile $labProfile
+aws sts get-caller-identity --profile $investigatorProfile
+aws ec2 describe-instances --profile $investigatorProfile --region $labRegion --instance-ids $labInstance --query 'Reservations[].Instances[].{InstanceId:InstanceId,State:State.Name,MatchingTags:Tags[?Key==`CloudTrailAuditLab`]}' --output json
+
+$labStartUtc = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+$labTagValue = "audit-$([guid]::NewGuid().ToString('N').Substring(0,8))"
+
+aws ec2 create-tags --profile $labProfile --region $labRegion --resources $labInstance --tags "Key=$labTagKey,Value=$labTagValue"
+
+aws cloudtrail lookup-events --profile $investigatorProfile --region $labRegion --start-time $labStartUtc --lookup-attributes AttributeKey=EventName,AttributeValue=CreateTags --output json
+
+aws ec2 delete-tags --profile $labProfile --region $labRegion --resources $labInstance --tags "Key=$labTagKey,Value=$labTagValue"

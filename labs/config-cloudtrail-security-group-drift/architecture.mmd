@@ -1,0 +1,5 @@
+flowchart LR
+  O[Lab operator] -->|Rule change| S[Unattached security group]
+  S -.->|Configuration item| C[AWS Config]
+  C -->|Evaluation| R[restricted-ssh]
+  O -.->|EC2 API event| T[CloudTrail Event history]

@@ -1,0 +1,1 @@
+aws cloudfront sign --url https://<DISTRIBUTION_DOMAIN>/protected/sample.txt --key-pair-id <PUBLIC_KEY_ID> --private-key file://<PRIVATE_KEY_PATH> --date-less-than <UTC_EXPIRY>

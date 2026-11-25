@@ -1,0 +1,4 @@
+flowchart LR
+  V[Viewer with signed URL] -->|HTTPS and signature| C[CloudFront trusted key group]
+  C -->|OAC signed origin request| S[Private S3 REST origin]
+  D[Direct anonymous request] -.->|Denied| S

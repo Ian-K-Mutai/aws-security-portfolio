@@ -1,0 +1,4 @@
+flowchart LR
+  C[Authorised lab client] -->|HTTPS| W[Regional web ACL on ALB]
+  W -->|Allowed requests| A[Lab application]
+  W -->|Request records| L[CloudWatch Logs]

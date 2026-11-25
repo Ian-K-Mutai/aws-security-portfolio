@@ -1,0 +1,5 @@
+flowchart LR
+  R[Team reader role] -->|GetObject with access point| A[S3 access point policy]
+  A -->|Bucket delegation| B[Private S3 bucket]
+  B --> P[Approved prefix]
+  B --- X[Other prefix]

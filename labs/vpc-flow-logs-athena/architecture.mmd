@@ -1,0 +1,5 @@
+flowchart LR
+  C[Lab client] -->|TCP probes| T[Target ENI]
+  T -.->|Flow metadata| S[S3 flow log prefix]
+  A[Athena workgroup] -->|Reads| S
+  A -->|Writes results| R[S3 results prefix]

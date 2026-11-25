@@ -1,0 +1,4 @@
+flowchart LR
+  F[Private EC2 test log] --> G[CloudWatch agent]
+  G -->|Log batches| L[CloudWatch Logs]
+  E[EC2 CPUUtilization] -->|Metric evaluation| A[CloudWatch alarm]
